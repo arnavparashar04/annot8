@@ -6,8 +6,12 @@ from PySide6.QtWidgets import (
     QPushButton,
     QLabel,
     QFileDialog,
+    QGraphicsView,
+    QGraphicsScene,
 )
 from core.logger import logger
+from PySide6.QtGui import QPixmap
+from PySide6.QtCore import Qt
 
 
 class MainWindow(QMainWindow):
@@ -45,14 +49,30 @@ class MainWindow(QMainWindow):
 
         main_layout.addWidget(top_bar)
 
-        workspace = QWidget()
-        main_layout.addWidget(workspace, 1)
+        self.canvas = QGraphicsView()
+        self.scene = QGraphicsScene(self)
+        self.canvas.setScene(self.scene)
+        self.canvas.setStyleSheet("background-color: #1e1e1e;")
+        self.canvas.setDragMode(QGraphicsView.DragMode.NoDrag)
+
+        main_layout.addWidget(self.canvas, 1)
         self.statusBar().showMessage("No image loaded")
+
+    def load_img(self, path):
+        pixmap = QPixmap(path)
+        if pixmap.isNull():
+            logger.log("Loading Image failed", "E")
+            return
+        self.scene.clear()
+        img = self.scene.addPixmap(pixmap)
+        self.scene.setSceneRect(img.boundingRect())
+        self.canvas.fitInView(img, Qt.AspectRatioMode.KeepAspectRatio)
 
     def open_img(self):
         file_path, _ = QFileDialog.getOpenFileName(
             self, "Open Image", "", "Images (*.png *.jpg *.jpeg *.bmp *.webp)"
         )
+        self.load_img(file_path)
         self.statusBar().showMessage(file_path)
         logger.log(file_path, "N")
 
