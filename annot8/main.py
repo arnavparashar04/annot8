@@ -1,30 +1,14 @@
 import sys
-import PySide6
-from PySide6.QtWidgets import (
-    QApplication,
-    QMainWindow,
-    QWidget,
-    QHBoxLayout,
-    QVBoxLayout,
-    QPushButton,
-    QLabel,
-)
 
-VERSION = "0.0.1"
+from PySide6.QtWidgets import QApplication
+from annot8.app.main_window import MainWindow
 
 
 def main():
     app = QApplication(sys.argv)
-    screen = QApplication.primaryScreen()
-    wid, hei = screen.size().toTuple()
-    print(f"Running PySide6 Version : {PySide6.__version__}")
-    print(f"annot8 Version : {VERSION} started")
+    app.setStyle("Fusion")
 
-    window = QMainWindow()
-    window.setWindowTitle("annot8")
-    window.setStyleSheet("QMainWindow {background-color: #000000}")
-    window.resize(wid, hei)
-
+    window = MainWindow()
     window.show()
 
     sys.exit(app.exec())
