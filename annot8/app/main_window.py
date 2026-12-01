@@ -53,8 +53,10 @@ class MainWindow(QMainWindow):
         file_path, _ = QFileDialog.getOpenFileName(
             self, "Open Image", "", "Images (*.png *.jpg *.jpeg *.bmp *.webp)"
         )
+        self.statusBar().showMessage(file_path)
         logger.log(file_path, "N")
 
     def open_img_set(self):
         directory = QFileDialog.getExistingDirectory(self, "Open Image Set", "")
+        self.statusBar().showMessage(directory)
         logger.log(directory, "N")
