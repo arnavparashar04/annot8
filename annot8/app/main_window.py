@@ -1,17 +1,14 @@
-from PySide6.QtWidgets import (
-    QMainWindow,
-    QWidget,
-    QVBoxLayout,
-    QHBoxLayout,
-    QPushButton,
-    QLabel,
-    QFileDialog,
-    QGraphicsView,
-    QGraphicsScene,
-)
 from core.logger import logger
-from PySide6.QtGui import QPixmap
-from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
+    QFileDialog,
+    QHBoxLayout,
+    QLabel,
+    QMainWindow,
+    QPushButton,
+    QVBoxLayout,
+    QWidget,
+)
+from widgets.image_canvas import ImageCanvas
 
 
 class MainWindow(QMainWindow):
@@ -49,24 +46,9 @@ class MainWindow(QMainWindow):
 
         main_layout.addWidget(top_bar)
 
-        self.canvas = QGraphicsView()
-        self.scene = QGraphicsScene(self)
-        self.canvas.setScene(self.scene)
-        self.canvas.setStyleSheet("background-color: #1e1e1e;")
-        self.canvas.setDragMode(QGraphicsView.DragMode.NoDrag)
-
+        self.canvas = ImageCanvas()
         main_layout.addWidget(self.canvas, 1)
         self.statusBar().showMessage("No image loaded")
-
-    def load_img(self, path):
-        pixmap = QPixmap(path)
-        if pixmap.isNull():
-            logger.log("Loading Image failed", "E")
-            return
-        self.scene.clear()
-        img = self.scene.addPixmap(pixmap)
-        self.scene.setSceneRect(img.boundingRect())
-        self.canvas.fitInView(img, Qt.AspectRatioMode.KeepAspectRatio)
 
     def open_img(self):
         file_path, _ = QFileDialog.getOpenFileName(
@@ -74,7 +56,7 @@ class MainWindow(QMainWindow):
         )
         if not file_path:
             return
-        self.load_img(file_path)
+        self.canvas.load_img(file_path)
         self.statusBar().showMessage(file_path)
         logger.log(file_path, "N")
 

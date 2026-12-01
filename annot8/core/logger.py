@@ -7,7 +7,7 @@ class Logger:
 
     @classmethod
     def log(cls, message, sev):
-        if sev in cls.log_severity.keys():
+        if sev in cls.log_severity:
             print(cls.log_severity[sev], message, cls.reset, sep="")
         else:
             print(message)

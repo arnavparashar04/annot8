@@ -1,6 +1,8 @@
 import sys
+
 from core.logger import logger
 from PySide6.QtWidgets import QApplication
+
 from annot8.app.main_window import MainWindow
 
 
