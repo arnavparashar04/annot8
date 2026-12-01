@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QFileDialog,
 )
+from core.logger import logger
 
 
 class MainWindow(QMainWindow):
@@ -52,8 +53,8 @@ class MainWindow(QMainWindow):
         file_path, _ = QFileDialog.getOpenFileName(
             self, "Open Image", "", "Images (*.png *.jpg *.jpeg *.bmp *.webp)"
         )
-        print(file_path)
+        logger.log(file_path, "N")
 
     def open_img_set(self):
         directory = QFileDialog.getExistingDirectory(self, "Open Image Set", "")
-        print(directory)
+        logger.log(directory, "N")
