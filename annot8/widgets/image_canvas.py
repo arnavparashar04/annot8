@@ -37,7 +37,7 @@ class ImageCanvas(QGraphicsView):
         current_scale = self.transform().m11()
 
         if event.angleDelta().y() > 0:
-            if current_scale < 5.0:
+            if current_scale < 8.0:
                 self.scale(1.2, 1.2)
         else:
             if current_scale > 0.1:
