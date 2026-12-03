@@ -58,11 +58,11 @@ class MainWindow(QMainWindow):
             return
         self.canvas.load_img(file_path)
         self.statusBar().showMessage(file_path)
-        logger.log(file_path, "N")
+        logger.log(f"Image directory opened {file_path}", "N")
 
     def open_img_set(self):
         directory = QFileDialog.getExistingDirectory(self, "Open Image Set", "")
         if not directory:
             return
         self.statusBar().showMessage(directory)
-        logger.log(directory, "N")
+        logger.log(f"Image set directory opened : {directory}", "N")

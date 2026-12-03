@@ -15,6 +15,8 @@ class ImageCanvas(QGraphicsView):
         self.img = None
         self.setTransformationAnchor(QGraphicsView.ViewportAnchor.AnchorUnderMouse)
         self.setResizeAnchor(QGraphicsView.ViewportAnchor.AnchorUnderMouse)
+        self.pan_start = None
+        self.panning = False
 
     def load_img(self, path):
         pixmap = QPixmap(path)
@@ -27,7 +29,9 @@ class ImageCanvas(QGraphicsView):
         self.fitInView(self.img, Qt.AspectRatioMode.KeepAspectRatio)
 
     def resizeEvent(self, event):
-        super().resizeEvent(event)
+        super().resizeEvent(
+            event
+        )  # handle this later current bug is wheelevent freezes at maximum due to this
 
     def wheelEvent(self, event):
         current_scale = self.transform().m11()
@@ -38,3 +42,35 @@ class ImageCanvas(QGraphicsView):
         else:
             if current_scale > 0.1:
                 self.scale(0.8, 0.8)
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.MouseButton.MiddleButton:
+            self.panning = True
+            self.pan_start = event.position().toPoint()
+            self.setCursor(Qt.CursorShape.ClosedHandCursor)
+            event.accept()
+            return
+
+        super().mousePressEvent(event)
+
+    def mouseMoveEvent(self, event):
+        if self.panning and self.pan_start is not None:
+            current_pos = event.position().toPoint()
+            delta = current_pos - self.pan_start
+            self.pan_start = current_pos
+            self.horizontalScrollBar().setValue(
+                self.horizontalScrollBar().value() - delta.x()
+            )
+            self.verticalScrollBar().setValue(
+                self.verticalScrollBar().value() - delta.y()
+            )
+            event.accept()
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        if event.button() == Qt.MouseButton.MiddleButton:
+            self.panning = False
+            self.setCursor(Qt.CursorShape.ArrowCursor)
+            event.accept()
+            return
+        super().mouseReleaseEvent(event)
