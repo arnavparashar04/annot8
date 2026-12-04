@@ -1,5 +1,5 @@
 from core.logger import logger
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QRectF
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QGraphicsScene, QGraphicsView
 
@@ -17,6 +17,8 @@ class ImageCanvas(QGraphicsView):
         self.setResizeAnchor(QGraphicsView.ViewportAnchor.AnchorUnderMouse)
         self.pan_start = None
         self.panning = False
+        self.boundbox_start = None
+        self.drawing = False
 
     def load_img(self, path):
         pixmap = QPixmap(path)
@@ -50,6 +52,12 @@ class ImageCanvas(QGraphicsView):
             self.setCursor(Qt.CursorShape.ClosedHandCursor)
             event.accept()
             return
+        if event.button() == Qt.MouseButton.LeftButton:
+            self.drawing = True
+            self.boundbox_start = self.mapToScene(event.position().toPoint())
+            self.setCursor(Qt.CursorShape.CrossCursor)
+            event.accept()
+            return
 
         super().mousePressEvent(event)
 
@@ -65,6 +73,12 @@ class ImageCanvas(QGraphicsView):
                 self.verticalScrollBar().value() - delta.y()
             )
             event.accept()
+            return
+        if self.drawing and self.boundbox_start is not None:
+            current_pos = self.mapToScene(event.position().toPoint())
+            rect = QRectF(self.boundbox_start, current_pos).normalized()
+            # logger.log(rect, "N")
+            return
         super().mouseMoveEvent(event)
 
     def mouseReleaseEvent(self, event):
@@ -73,4 +87,10 @@ class ImageCanvas(QGraphicsView):
             self.setCursor(Qt.CursorShape.ArrowCursor)
             event.accept()
             return
+        if event.button() == Qt.MouseButton.LeftButton:
+            self.drawing = False
+            self.setCursor(Qt.CursorShape.ArrowCursor)
+            event.accept()
+            return
+
         super().mouseReleaseEvent(event)
