@@ -61,7 +61,7 @@ class ImageCanvas(QGraphicsView):
             self.drawing = True
             self.boundbox_start = self.mapToScene(event.position().toPoint())
             self.current_rect = QGraphicsRectItem()
-            self.current_rect.setPen(QPen(Qt.GlobalColor.red, 2))
+            self.current_rect.setPen(QPen(Qt.GlobalColor.red, 1))
             self.scene().addItem(self.current_rect)
             self.setCursor(Qt.CursorShape.CrossCursor)
             event.accept()
