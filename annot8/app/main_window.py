@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QVBoxLayout,
     QWidget,
+    QStackedWidget,
 )
 from widgets.image_canvas import ImageCanvas
 
