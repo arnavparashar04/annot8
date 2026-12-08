@@ -25,10 +25,10 @@ class ProjectSetup(QWidget):
         )
 
         self.open_project_button = QPushButton("Open an existing Project")
-        self.create_project_button.setIcon(
-            QIcon("annot8/assets/icons/new_project_icon.svg")
+        self.open_project_button.setIcon(
+            QIcon("annot8/assets/icons/open_project_icon.svg")
         )
-        self.create_project_button.setSizePolicy(
+        self.open_project_button.setSizePolicy(
             QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed
         )
 
